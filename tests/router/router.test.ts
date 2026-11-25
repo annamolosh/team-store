@@ -2,8 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { getRoute } from '../../src/router/router';
 
 describe('getRoute', () => {
-  it('should return about for empty hash', () => {
-    expect(getRoute('')).toBe('about');
+  it('should return home for empty hash', () => {
+    expect(getRoute('')).toBe('home');
+  });
+
+  it('should return home for #/', () => {
+    expect(getRoute('#/')).toBe('home');
   });
 
   it('should return about for #/about', () => {
