@@ -1,0 +1,17 @@
+export type Route = 'about' | 'catalog' | 'cart' | 'not-found';
+
+export function getRoute(hash: string): Route {
+  switch (hash) {
+    case '':
+    case '#':
+    case '#/':
+    case '#/about':
+      return 'about';
+    case '#/catalog':
+      return 'catalog';
+    case '#/cart':
+      return 'cart';
+    default:
+      return 'not-found';
+  }
+}
