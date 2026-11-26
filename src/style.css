@@ -149,7 +149,7 @@ button {
   padding: 0 40px;
 
   display: flex;
-  flex-direction: row;
+  flex-direction: row-reverse;
   align-items: center;
   justify-content: space-between;
   overflow: hidden;
@@ -294,13 +294,13 @@ button {
 
   /* About */
   .about {
-    flex-direction: row;
+    flex-direction: row-reverse;
     align-items: center;
     padding: 60px 24px;
   }
 
   .about-content {
-    max-width: 50%;
+    max-width: 55%;
   }
 
   .about-images {
@@ -376,7 +376,7 @@ button {
   }
 
   .about-content {
-    max-width: 65%;
+    max-width: 55%;
   }
 
   .about-images {
@@ -387,8 +387,8 @@ button {
   }
 
   .about-image {
-    width: 135px;
-    height: 135px;
+    width: 150px;
+    height: 150px;
     border-width: 5px;
   }
 
