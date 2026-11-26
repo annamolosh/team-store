@@ -1,11 +1,20 @@
 import './style.css';
 
-import { books } from './data/books';
-import { getRandomBooks } from './utils/random-books';
+import { getRoute } from './router/router';
+import { renderPage } from './pages/render-page';
 
-const booksContainer = document.querySelector('#books-container');
-if (booksContainer) {
-  const featuredBooks = getRandomBooks(books);
+function render(): void {
+  const app = document.querySelector<HTMLElement>('#app');
 
-  console.log('Featured books:', featuredBooks);
+  if (!app) {
+    return;
+  }
+
+  const route = getRoute(window.location.hash);
+
+  app.innerHTML = renderPage(route);
 }
+
+window.addEventListener('hashchange', render);
+
+render();

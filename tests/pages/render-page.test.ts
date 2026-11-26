@@ -4,7 +4,10 @@ import { renderPage } from '../../src/pages/render-page';
 
 describe('renderPage', () => {
   it('should render home page', () => {
-    expect(renderPage('home')).toContain('<h1>Home</h1>');
+    const page = renderPage('home');
+    expect(page).toContain('Good Books. Better mood.');
+    expect(page).toContain('Made by our team');
+    expect(page).toContain('Featured Books');
   });
 
   it('should render about page', () => {
