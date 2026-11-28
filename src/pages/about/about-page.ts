@@ -55,7 +55,7 @@ export function renderAboutPage(): string {
             <img
               class="team-member__photo"
               src="${developer2}"
-              alt="Roman Bondachuk"
+              alt="Roman Bondarchuk"
             />
 
             <div class="team-member__info">
