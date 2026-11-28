@@ -1,5 +1,10 @@
 import developer1 from '../../assets/images/developer-1.jpeg';
 import developer2 from '../../assets/images/developer-2.jpeg';
+import { renderBookList } from '../../components/book-card';
+import { setupBookCardEvents } from '../../components/book-card-events';
+import { books } from '../../data/books';
+import { getRandomBooks } from '../../utils/random-books';
+
 export function getHomePage(): string {
   return `
     <section class="hero">
@@ -34,9 +39,20 @@ export function getHomePage(): string {
         </div>
         <a href="#/catalog" class="button">View All Books</a>
       </div>
-      <div id="books-container">
-        <!-- Books will be rendered here later -->
+      <div id="books-container" class="book-list">
+      ${renderBookList(getRandomBooks(books))}
       </div>
     </section>
   `;
+}
+
+export function mountHomePage(container: HTMLElement): () => void {
+  container.innerHTML = getHomePage();
+
+  const cleanup = setupBookCardEvents(container);
+
+  return () => {
+    cleanup();
+    container.replaceChildren();
+  };
 }

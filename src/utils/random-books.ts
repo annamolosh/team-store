@@ -9,5 +9,5 @@ export function getRandomBooks(books: Book[]): Book[] {
     [shuffledBooks[i], shuffledBooks[randomIndex]] = [shuffledBooks[randomIndex], shuffledBooks[i]];
   }
 
-  return shuffledBooks.slice(0, 3);
+  return shuffledBooks.slice(0, 4);
 }

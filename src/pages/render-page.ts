@@ -1,4 +1,4 @@
-import { getHomePage } from './home/home-page';
+import { mountHomePage } from './home/home-page';
 import { mountAboutPage } from './about/about-page';
 import { mountCatalogPage } from './catalog/catalog-page';
 import { renderCartPage } from './cart/cart-page';
@@ -8,8 +8,7 @@ import type { Route } from '../router/router';
 export function renderPage(container: HTMLElement, route: Route): () => void {
   switch (route) {
     case 'home':
-      container.innerHTML = getHomePage();
-      return () => container.replaceChildren();
+      return mountHomePage(container);
 
     case 'about':
       mountAboutPage(container);
