@@ -409,7 +409,7 @@ button {
   }
 
   .about-content {
-    max-width: 50%;
+    max-width: 55%;
   }
 
   .about-images {
@@ -505,7 +505,7 @@ button {
   }
 
   .about-content {
-    max-width: 65%;
+    max-width: 55%;
   }
 
   .about-images {
@@ -516,8 +516,8 @@ button {
   }
 
   .about-image {
-    width: 135px;
-    height: 135px;
+    width: 150px;
+    height: 150px;
     border-width: 5px;
   }
 
