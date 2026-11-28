@@ -265,6 +265,115 @@ button {
   flex-direction: column;
 }
 
+/* About Us Page */
+
+.about-page {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-8) 40px;
+}
+
+.about-intro {
+  max-width: 800px;
+  margin: 0 auto var(--space-8);
+  text-align: center;
+}
+
+.about-intro h1 {
+  margin: 0 0 var(--space-5);
+  font-size: var(--font-hero);
+  color: var(--color-primary);
+}
+
+.about-intro p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.team-section h2 {
+  margin: 0 0 var(--space-7);
+  text-align: center;
+  font-size: 36px;
+  color: var(--color-primary);
+}
+
+.team-members {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.team-member {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: var(--space-4) 0;
+}
+
+.team-member__photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 8px solid var(--color-white);
+}
+
+.team-member__info {
+  padding: 28px 32px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.team-member__info h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 26px;
+  color: var(--color-text);
+}
+
+.team-member__github {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  color: var(--color-primary);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.team-member__github:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+.team-member__info p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.about-intro__brand {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.about-intro__link {
+  display: inline-block;
+  margin-left: var(--space-1);
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.about-intro__link:hover {
+  color: var(--color-primary-hover);
+}
+
 /* Responsive */
 
 /* Tablets */
@@ -318,6 +427,26 @@ button {
 
   .about-image:last-child {
     margin-top: 50px;
+  }
+
+  /* About Us Page */
+  .about-page {
+    padding: var(--space-7) 24px;
+  }
+
+  .team-member {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 28px;
+  }
+
+  .team-member__photo {
+    width: 200px;
+    height: 200px;
+  }
+
+  .team-member__info {
+    width: 100%;
   }
 
   /* Featured Books */
@@ -400,6 +529,40 @@ button {
   .about-image:last-child {
     margin-top: 0;
     margin-left: 0;
+  }
+  /* About Us Page */
+  .about-page {
+    padding: var(--space-6) 16px;
+  }
+
+  .about-intro {
+    margin-bottom: var(--space-7);
+  }
+
+  .about-intro h1 {
+    font-size: 36px;
+  }
+
+  .team-section h2 {
+    font-size: 28px;
+    margin-bottom: var(--space-6);
+  }
+
+  .team-member {
+    gap: var(--space-5);
+  }
+
+  .team-member__photo {
+    width: 170px;
+    height: 170px;
+  }
+
+  .team-member__info {
+    padding: var(--space-5);
+  }
+
+  .team-member__info h3 {
+    font-size: 22px;
   }
 
   /* Featured Books */
