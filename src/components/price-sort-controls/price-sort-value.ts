@@ -7,3 +7,8 @@ export function parsePriceInput(valueAsNumber: number): number | null {
 export function isPriceRangeInvalid(min: number | null, max: number | null): boolean {
   return min !== null && max !== null && min > max;
 }
+
+// TODO: stub, implemented in the next commit.
+export function isNegativePrice(valueAsNumber: number): boolean {
+  return Number.isNaN(valueAsNumber) && false;
+}
