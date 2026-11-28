@@ -22,11 +22,6 @@ export interface CartView {
   promoCode: string | null;
 }
 
-function toAssetUrl(path: string): string {
-  const relative = path.startsWith('/') ? path.slice(1) : path;
-  return `${import.meta.env.BASE_URL}${relative}`;
-}
-
 export function getCartView(state: CartState, books: Book[]): CartView {
   const lines = state.items.flatMap((item): CartLineView[] => {
     const book = books.find((b) => b.id === item.bookId);
@@ -37,7 +32,7 @@ export function getCartView(state: CartState, books: Book[]): CartView {
         bookId: book.id,
         title: book.title,
         author: book.author,
-        cover: toAssetUrl(book.cover),
+        cover: book.cover,
         price: book.price,
         quantity: item.quantity,
         lineTotal: getLineTotal(item, books),
