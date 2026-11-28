@@ -85,6 +85,8 @@
   margin: var(--space-2) 0 0;
   color: var(--color-error);
   font-size: var(--font-sm);
+  /* Negative and range hints are joined with \n and shown on separate lines. */
+  white-space: pre-line;
 }
 
 /* Mobile phones: column, full-width fields */

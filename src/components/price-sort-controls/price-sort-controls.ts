@@ -1,6 +1,6 @@
 import './price-sort-controls.css';
 import type { SortOrder } from '../../utils/catalog-filters';
-import { isPriceRangeInvalid, parsePriceInput } from './price-sort-value';
+import { isNegativePrice, isPriceRangeInvalid, parsePriceInput } from './price-sort-value';
 
 export interface PriceSortValue {
   min: number | null;
@@ -23,6 +23,7 @@ const SORT_OPTIONS: ReadonlyArray<{ value: SortOrder; label: string }> = [
 ];
 
 const RANGE_HINT = "Min price can't be greater than max";
+const NEGATIVE_HINT = "Price can't be negative";
 
 // The component may appear on a page more than once, so ids get a unique prefix.
 let instanceCounter = 0;
@@ -61,6 +62,15 @@ function priceInput(placeholder: string, value: number | null): HTMLInputElement
   input.placeholder = placeholder;
   if (value !== null) input.value = String(value);
   return input;
+}
+
+function toNullable(valueAsNumber: number): number | null {
+  return Number.isNaN(valueAsNumber) ? null : valueAsNumber;
+}
+
+function setInvalid(input: HTMLInputElement, invalid: boolean): void {
+  if (invalid) input.setAttribute('aria-invalid', 'true');
+  else input.removeAttribute('aria-invalid');
 }
 
 function isSortOrder(value: string): value is SortOrder {
@@ -114,14 +124,28 @@ export function renderPriceSortControls(
     };
   }
 
+  // The range check uses raw field values, not parsed ones: parsePriceInput turns a negative
+  // price into null, so min 3 / max -1 would otherwise hide the range hint. Both lines show then.
+  function renderValidity(): void {
+    const rawMin = minInput.valueAsNumber;
+    const rawMax = maxInput.valueAsNumber;
+    const minNegative = isNegativePrice(rawMin);
+    const maxNegative = isNegativePrice(rawMax);
+    const rangeInvalid = isPriceRangeInvalid(toNullable(rawMin), toNullable(rawMax));
+
+    const lines: string[] = [];
+    if (minNegative || maxNegative) lines.push(NEGATIVE_HINT);
+    if (rangeInvalid) lines.push(RANGE_HINT);
+    hint.textContent = lines.join('\n');
+
+    setInvalid(minInput, minNegative || rangeInvalid);
+    setInvalid(maxInput, maxNegative || rangeInvalid);
+  }
+
   function update(): void {
+    renderValidity();
+
     const value = getValue();
-    const invalid = isPriceRangeInvalid(value.min, value.max);
-
-    hint.textContent = invalid ? RANGE_HINT : '';
-    minInput.toggleAttribute('aria-invalid', invalid);
-    maxInput.toggleAttribute('aria-invalid', invalid);
-
     // Called even when min > max: filterByPrice returns [] and the hint explains why.
     onChange(value);
   }
@@ -139,8 +163,8 @@ export function renderPriceSortControls(
   root.addEventListener('input', onInput);
   root.addEventListener('change', onSelectChange);
 
-  // Show the hint right away if the initial range is already invalid, without calling onChange.
-  if (isPriceRangeInvalid(getValue().min, getValue().max)) hint.textContent = RANGE_HINT;
+  // Show hints right away if the initial value is already invalid, without calling onChange.
+  renderValidity();
 
   return {
     getValue,

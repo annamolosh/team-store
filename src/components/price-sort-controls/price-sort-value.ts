@@ -8,7 +8,7 @@ export function isPriceRangeInvalid(min: number | null, max: number | null): boo
   return min !== null && max !== null && min > max;
 }
 
-// TODO: stub, implemented in the next commit.
+// NaN < 0 is false, so an empty field is not reported as negative.
 export function isNegativePrice(valueAsNumber: number): boolean {
-  return Number.isNaN(valueAsNumber) && false;
+  return valueAsNumber < 0;
 }
