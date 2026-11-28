@@ -1,6 +1,8 @@
 import { getHomePage } from './home/home-page';
+import { mountAboutPage } from './about/about-page';
 import { mountCatalogPage } from './catalog/catalog-page';
 import { renderCartPage } from './cart/cart-page';
+
 import type { Route } from '../router/router';
 
 export function renderPage(container: HTMLElement, route: Route): () => void {
@@ -10,7 +12,7 @@ export function renderPage(container: HTMLElement, route: Route): () => void {
       return () => container.replaceChildren();
 
     case 'about':
-      container.innerHTML = '<h1>About Us</h1>';
+      mountAboutPage(container);
       return () => container.replaceChildren();
 
     case 'catalog':

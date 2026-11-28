@@ -4,6 +4,7 @@ export function getRoute(hash: string): Route {
   switch (hash) {
     case '':
     case '#':
+      return 'about';
     case '#/':
       return 'home';
     case '#/about':
