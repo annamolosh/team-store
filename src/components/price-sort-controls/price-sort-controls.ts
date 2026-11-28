@@ -114,7 +114,7 @@ export function renderPriceSortControls(
 
   const root = el('div', 'price-sort-controls');
   root.append(price, sort);
-  container.replaceChildren(root);
+  container.append(root);
 
   function getValue(): PriceSortValue {
     return {
