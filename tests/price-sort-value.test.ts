@@ -26,6 +26,10 @@ describe('isPriceRangeInvalid', () => {
   ])('min %s, max %s → %s', (min, max, expected) => {
     expect(isPriceRangeInvalid(min, max)).toBe(expected);
   });
+
+  it('ignores a negative bound after parsing: min 3, max -1 → false', () => {
+    expect(isPriceRangeInvalid(parsePriceInput(3), parsePriceInput(-1))).toBe(false);
+  });
 });
 
 describe('isNegativePrice', () => {

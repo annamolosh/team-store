@@ -64,10 +64,6 @@ function priceInput(placeholder: string, value: number | null): HTMLInputElement
   return input;
 }
 
-function toNullable(valueAsNumber: number): number | null {
-  return Number.isNaN(valueAsNumber) ? null : valueAsNumber;
-}
-
 function setInvalid(input: HTMLInputElement, invalid: boolean): void {
   if (invalid) input.setAttribute('aria-invalid', 'true');
   else input.removeAttribute('aria-invalid');
@@ -124,14 +120,13 @@ export function renderPriceSortControls(
     };
   }
 
-  // The range check uses raw field values, not parsed ones: parsePriceInput turns a negative
-  // price into null, so min 3 / max -1 would otherwise hide the range hint. Both lines show then.
+  // The range check uses parsed values, the same ones onChange gets: a negative bound is
+  // null and not applied by the filter, so a min > max hint would contradict the result.
   function renderValidity(): void {
-    const rawMin = minInput.valueAsNumber;
-    const rawMax = maxInput.valueAsNumber;
-    const minNegative = isNegativePrice(rawMin);
-    const maxNegative = isNegativePrice(rawMax);
-    const rangeInvalid = isPriceRangeInvalid(toNullable(rawMin), toNullable(rawMax));
+    const value = getValue();
+    const minNegative = isNegativePrice(minInput.valueAsNumber);
+    const maxNegative = isNegativePrice(maxInput.valueAsNumber);
+    const rangeInvalid = isPriceRangeInvalid(value.min, value.max);
 
     const lines: string[] = [];
     if (minNegative || maxNegative) lines.push(NEGATIVE_HINT);
