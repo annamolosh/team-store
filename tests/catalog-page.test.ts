@@ -1,6 +1,7 @@
-import { describe, it, expect } from 'vitest';
-import type { Cart } from '../src/types/cart';
+import { beforeEach, describe, it, expect } from 'vitest';
+
 import { renderCatalogPage, mountCatalogPage } from '../src/pages/catalog/catalog-page';
+import { cartStore } from '../src/store/cart-store';
 import { books } from '../src/data/books';
 
 describe('renderCatalogPage', () => {
@@ -14,9 +15,12 @@ describe('renderCatalogPage', () => {
 });
 
 describe('mountCatalogPage', () => {
-  it('should connect book card events and update cart', () => {
+  beforeEach(() => {
+    cartStore.clear();
+  });
+
+  it('should connect book card events and update the shared cart', () => {
     let clickHandler: ((event: Event) => void) | undefined;
-    let updatedCart: Cart = [];
 
     const container = {
       innerHTML: '',
@@ -30,13 +34,11 @@ describe('mountCatalogPage', () => {
       closest: () => button,
     };
 
-    mountCatalogPage(container, [], (cart) => {
-      updatedCart = cart;
-    });
+    mountCatalogPage(container);
 
     clickHandler?.({ target: button } as unknown as Event);
 
     expect(container.innerHTML).toContain('The Great Gatsby');
-    expect(updatedCart).toEqual([{ bookId: '1', quantity: 1 }]);
+    expect(cartStore.getState().items).toEqual([{ bookId: '1', quantity: 1 }]);
   });
 });

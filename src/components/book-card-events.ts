@@ -1,13 +1,6 @@
-import type { Cart } from '../types/cart';
-import { addToCart } from '../utils/cart';
+import { cartStore } from '../store/cart-store';
 
-export function setupBookCardEvents(
-  container: HTMLElement,
-  cart: Cart,
-  onCartChange: (cart: Cart) => void,
-): () => void {
-  let currentCart = cart;
-
+export function setupBookCardEvents(container: HTMLElement): () => void {
   const handleClick = (event: Event) => {
     const target = event.target as HTMLElement;
     const button = target.closest<HTMLButtonElement>('[data-book-id]');
@@ -15,12 +8,9 @@ export function setupBookCardEvents(
     if (!button) return;
 
     const bookId = button.dataset.bookId;
-
     if (!bookId) return;
 
-    currentCart = addToCart(currentCart, bookId);
-
-    onCartChange(currentCart);
+    cartStore.add(bookId);
   };
 
   container.addEventListener('click', handleClick);

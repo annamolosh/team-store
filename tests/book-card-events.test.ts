@@ -1,8 +1,13 @@
-import { describe, it, expect, vi } from 'vitest';
-import type { Cart } from '../src/types/cart';
+import { beforeEach, describe, it, expect, vi } from 'vitest';
+
+import { cartStore } from '../src/store/cart-store';
 import { setupBookCardEvents } from '../src/components/book-card-events';
 
 describe('setupBookCardEvents', () => {
+  beforeEach(() => {
+    cartStore.clear();
+  });
+
   it('should add a book to cart when its button is clicked', () => {
     let clickHandler: ((event: Event) => void) | undefined;
 
@@ -12,21 +17,18 @@ describe('setupBookCardEvents', () => {
       },
     } as unknown as HTMLElement;
 
-    let updatedCart: Cart = [];
-
     const button = {
       dataset: { bookId: '1' },
       closest: () => button,
     };
 
-    setupBookCardEvents(container, [], (cart) => {
-      updatedCart = cart;
-    });
+    setupBookCardEvents(container);
 
     clickHandler?.({ target: button } as unknown as Event);
 
-    expect(updatedCart).toEqual([{ bookId: '1', quantity: 1 }]);
+    expect(cartStore.getState().items).toEqual([{ bookId: '1', quantity: 1 }]);
   });
+
   it('should increase quantity when the same book button is clicked twice', () => {
     let clickHandler: ((event: Event) => void) | undefined;
 
@@ -35,21 +37,20 @@ describe('setupBookCardEvents', () => {
         clickHandler = handler;
       },
     } as unknown as HTMLElement;
-    let updatedCart: Cart = [];
+
     const button = {
       dataset: { bookId: '1' },
       closest: () => button,
     };
 
-    setupBookCardEvents(container, [], (cart) => {
-      updatedCart = cart;
-    });
+    setupBookCardEvents(container);
 
     clickHandler?.({ target: button } as unknown as Event);
     clickHandler?.({ target: button } as unknown as Event);
 
-    expect(updatedCart).toEqual([{ bookId: '1', quantity: 2 }]);
+    expect(cartStore.getState().items).toEqual([{ bookId: '1', quantity: 2 }]);
   });
+
   it('should remove click event listener when cleanup is called', () => {
     const addEventListener = vi.fn();
     const removeEventListener = vi.fn();
@@ -59,7 +60,7 @@ describe('setupBookCardEvents', () => {
       removeEventListener,
     } as unknown as HTMLElement;
 
-    const cleanup = setupBookCardEvents(container, [], () => {});
+    const cleanup = setupBookCardEvents(container);
 
     cleanup();
 
