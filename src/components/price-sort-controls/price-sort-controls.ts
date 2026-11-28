@@ -177,7 +177,7 @@ export function renderPriceSortControls(
     destroy() {
       root.removeEventListener('input', onInput);
       root.removeEventListener('change', onSelectChange);
-      container.replaceChildren();
+      root.remove();
     },
   };
 }
