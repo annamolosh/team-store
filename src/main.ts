@@ -3,6 +3,8 @@ import './style.css';
 import { getRoute } from './router/router';
 import { renderPage } from './pages/render-page';
 
+let destroyCurrentPage: (() => void) | undefined;
+
 function render(): void {
   const app = document.querySelector<HTMLElement>('#app');
 
@@ -10,9 +12,10 @@ function render(): void {
     return;
   }
 
-  const route = getRoute(window.location.hash);
+  destroyCurrentPage?.();
 
-  app.innerHTML = renderPage(route);
+  const route = getRoute(window.location.hash);
+  destroyCurrentPage = renderPage(app, route);
 }
 
 window.addEventListener('hashchange', render);

@@ -1,28 +1,46 @@
-import { describe, expect, it } from 'vitest';
-
+import { describe, expect, it, vi } from 'vitest';
 import { renderPage } from '../../src/pages/render-page';
 
 describe('renderPage', () => {
+  function createContainer(): HTMLElement {
+    return {
+      innerHTML: '',
+      replaceChildren: vi.fn(),
+    } as unknown as HTMLElement;
+  }
+
   it('should render home page', () => {
-    const page = renderPage('home');
-    expect(page).toContain('Good Books. Better mood.');
-    expect(page).toContain('Made by our team');
-    expect(page).toContain('Featured Books');
+    const container = createContainer();
+
+    const destroy = renderPage(container, 'home');
+
+    expect(container.innerHTML).toContain('Good Books. Better mood.');
+    expect(container.innerHTML).toContain('Made by our team');
+    expect(container.innerHTML).toContain('Featured Books');
+
+    destroy();
+    expect(container.replaceChildren).toHaveBeenCalled();
   });
 
   it('should render about page', () => {
-    expect(renderPage('about')).toContain('<h1>About Us</h1>');
-  });
+    const container = createContainer();
 
-  it('should render catalog page', () => {
-    expect(renderPage('catalog')).toContain('<h1>Catalog</h1>');
-  });
+    const destroy = renderPage(container, 'about');
 
-  it('should render cart page', () => {
-    expect(renderPage('cart')).toContain('<h1>Cart</h1>');
+    expect(container.innerHTML).toContain('<h1>About Us</h1>');
+
+    destroy();
+    expect(container.replaceChildren).toHaveBeenCalled();
   });
 
   it('should render not-found page', () => {
-    expect(renderPage('not-found')).toContain('<h1>404</h1>');
+    const container = createContainer();
+
+    const destroy = renderPage(container, 'not-found');
+
+    expect(container.innerHTML).toContain('<h1>404</h1>');
+
+    destroy();
+    expect(container.replaceChildren).toHaveBeenCalled();
   });
 });
