@@ -15,7 +15,7 @@ describe('renderAboutPage', () => {
     const html = renderAboutPage();
 
     expect(html).toContain('Anna Molosh');
-    expect(html).toContain('Roman Bondachuk');
+    expect(html).toContain('Roman Bondarchuk');
   });
 
   it('should contain GitHub links for both team members', () => {
@@ -29,7 +29,7 @@ describe('renderAboutPage', () => {
     const html = renderAboutPage();
 
     expect(html).toContain('alt="Anna Molosh"');
-    expect(html).toContain('alt="Roman Bondachuk"');
+    expect(html).toContain('alt="Roman Bondarchuk"');
     expect(html).toContain('developer-1.jpeg');
     expect(html).toContain('developer-2.jpeg');
   });
@@ -46,6 +46,6 @@ describe('mountAboutPage', () => {
     expect(container.innerHTML).toContain('About Us');
     expect(container.innerHTML).toContain('Our Team');
     expect(container.innerHTML).toContain('Anna Molosh');
-    expect(container.innerHTML).toContain('Roman Bondachuk');
+    expect(container.innerHTML).toContain('Roman Bondarchuk');
   });
 });

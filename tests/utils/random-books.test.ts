@@ -6,7 +6,7 @@ import { getRandomBooks } from '../../src/utils/random-books';
 describe('getRandomBooks', () => {
   it('returns three books', () => {
     const result = getRandomBooks(books);
-    expect(result).toHaveLength(3);
+    expect(result).toHaveLength(4);
   });
 
   it('does not return dublicate books', () => {

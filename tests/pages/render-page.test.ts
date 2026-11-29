@@ -6,6 +6,8 @@ describe('renderPage', () => {
     return {
       innerHTML: '',
       replaceChildren: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
     } as unknown as HTMLElement;
   }
 

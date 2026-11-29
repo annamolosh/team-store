@@ -36,9 +36,9 @@ export function renderBookCard(book: Book): string {
     <article class="book-card">
       <img src="${getSafeImageUrl(book.cover)}" alt="${escapeHtml(book.title)}" />
       <h3>${escapeHtml(book.title)}</h3>
-      <p>${escapeHtml(book.author)}</p>
-      <p>${escapeHtml(book.genre)}</p>
-      <p>${book.price.toFixed(2)}</p>
+      <p class="book-author">${escapeHtml(book.author)}</p>
+      <p class="book-genre">${escapeHtml(book.genre)}</p>
+      <p class="book-price">$${book.price.toFixed(2)}</p>
       <button type="button" data-book-id="${escapeHtml(book.id)}">
         Add to cart
       </button>
